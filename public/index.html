@@ -163,8 +163,8 @@ body{font-family:'Outfit',sans-serif;background:var(--cream-light);color:var(--n
   <div class="divider"></div>
   <p class="subtitle">Sveže rađeno samo za Vas</p>
   <div class="info-pills">
-    <span class="pill">📍 Beograd & Novi Sad</span>
-    <span class="pill">⏱ Rok: min. 5 dana</span>
+    <span class="pill">📍 Beograd, Inđija, Novi Sad i mesta između</span>
+    <span class="pill">⏱ Poručivanje najmanje 5 dana unapred</span>
     <span class="pill">🚗 Dostava ili preuzimanje</span>
   </div>
 </header>
@@ -210,11 +210,11 @@ body{font-family:'Outfit',sans-serif;background:var(--cream-light);color:var(--n
       <div class="card-body">
         <div class="field"><label for="name">Ime i prezime <span class="req">*</span></label><input type="text" id="name" placeholder="Vaše ime i prezime" maxlength="100"><span class="error-msg">Unesite ime i prezime</span></div>
         <div class="field"><label for="phone">Telefon (WhatsApp) <span class="req">*</span></label><input type="tel" id="phone" placeholder="+381 6x xxx xxxx" maxlength="30"><span class="error-msg">Unesite ispravan broj telefona</span></div>
-        <div class="field"><label for="delivery">Način preuzimanja <span class="req">*</span></label><select id="delivery" onchange="toggleDF()"><option value="" disabled selected>Izaberite...</option><option value="Beograd">Dostava — Beograd</option><option value="Novi Sad">Dostava — Novi Sad</option><option value="Indjija">Dostava — Inđija</option><option value="Licno">Lično preuzimanje</option></select><span class="error-msg">Izaberite način preuzimanja</span></div>
+        <div class="field"><label for="delivery">Način preuzimanja <span class="req">*</span></label><select id="delivery" onchange="toggleDF()"><option value="" disabled selected>Izaberite...</option><option value="Beograd">Dostava — Beograd</option><option value="Novi Sad">Dostava — Novi Sad</option><option value="Indjija">Dostava — Inđija</option><option value="Licno">Lično preuzimanje</option></select><p class="hint">Za mesto između Beograda, Inđije i Novog Sada izaberite najbliži grad i upišite mesto u adresu.</p><span class="error-msg">Izaberite način preuzimanja</span></div>
         <div class="field" id="addressField"><label for="address">Adresa za dostavu <span class="req">*</span></label><input type="text" id="address" placeholder="Ulica, broj, grad" maxlength="200"><span class="error-msg">Unesite adresu</span></div>
-        <div class="field"><label for="date">Željeni datum isporuke <span class="req">*</span></label><input type="date" id="date"><p class="hint">Najranije 5 dana od momenta poručivanja</p><span class="error-msg">Izaberite datum</span></div>
+        <div class="field"><label for="date">Željeni datum isporuke <span class="req">*</span></label><input type="date" id="date"><p class="hint">Poručuje se najmanje 5 dana unapred. Ako Vam treba ranije, pišite nam u DM (@ruzinidomacikolaci): Ružica će videti da li može da se uklopi, ali to ne možemo da obećamo.</p><span class="error-msg">Izaberite datum</span></div>
         <div class="field"><label for="time">Željeno vreme isporuke</label><select id="time"><option value="">Izaberite okvirno vreme...</option><option value="09–12h">Pre podne (09–12h)</option><option value="12–15h">Rano popodne (12–15h)</option><option value="15–18h">Popodne (15–18h)</option><option value="18–20h">Uveče (18–20h)</option><option value="Dogovor">Po dogovoru</option></select><p class="hint">Tačno vreme potvrđujemo u poruci</p></div>
-        <div class="field" id="deliveryCostField"><label>Dostava i preuzimanje</label><div class="delivery-info"><strong>Lično preuzimanje</strong> — bez naknade, u dogovoreno vreme u našoj radnji.<br><strong>Dostava na adresu</strong> — uz naknadu za transport po dogovoru, u zavisnosti od lokacije.<br><strong>Besplatna dostava</strong> — za sve porudžbine veće od 10.000 RSD.</div></div>
+        <div class="field" id="deliveryCostField"><label>Dostava i preuzimanje</label><div class="delivery-info"><strong>Lično preuzimanje</strong> — bez naknade, u dogovoreno vreme u našoj radnji.<br><strong>Dostava na adresu</strong> — Beograd, Inđija, Novi Sad i mesta između tih gradova; uz naknadu za transport po dogovoru, u zavisnosti od lokacije.<br><strong>Besplatna dostava</strong> — za porudžbine od <span id="freeDeliveryMin">15.000</span> RSD i više.</div></div>
         <div class="field"><label for="occasion">Povod (opciono)</label><select id="occasion"><option value="">Izaberite ako je primenjivo...</option><option value="Rođendan">Rođendan</option><option value="Slava">Slava</option><option value="Venčanje">Venčanje</option><option value="Krštenje">Krštenje</option><option value="Poklon">Poklon</option><option value="Porodično okupljanje">Porodično okupljanje</option><option value="Drugo">Drugo</option></select></div>
         <div class="field"><label for="notes">Napomena / posebne želje</label><textarea id="notes" placeholder="Alergije, natpis na torti, broj osoba..." maxlength="1000"></textarea></div>
         <div class="hp-field" aria-hidden="true"><label for="rdkHp">Ne popunjavajte ovo polje</label><input type="text" id="rdkHp" tabindex="-1" autocomplete="off"></div>
@@ -426,6 +426,9 @@ function toggleDF(){
 // Minimalni rok porudžbine u danima — isti broj stoji i u api/order.js
 const MIN_LEAD_DAYS=5;
 
+// Besplatna dostava za porudžbine od ovog iznosa (RSD) — isti broj stoji i u api/order.js
+const FREE_DELIVERY_MIN=15000;
+
 // Najraniji dozvoljeni datum isporuke (YYYY-MM-DD), računato po srpskom vremenu
 function minDeliveryDate(){
   const n=new Date();let y=n.getFullYear(),m=n.getMonth()+1,d=n.getDate();
@@ -480,7 +483,7 @@ function buildSummary(){
   if(del.value!=='Licno')h+='<div class="summary-row"><span class="s-label">Adresa</span><span class="s-value">'+document.getElementById('address').value+'</span></div>';
   h+='<div class="summary-row"><span class="s-label">Datum</span><span class="s-value">'+fmtDate(document.getElementById('date').value)+'</span></div>';
   if(tv)h+='<div class="summary-row"><span class="s-label">Vreme</span><span class="s-value">'+tv+'</span></div>';
-  if(del.value!=='Licno'){const dn=total>=10000?'Besplatna dostava':'Cenu dostave dogovaramo';h+='<div class="summary-row"><span class="s-label">Dostava</span><span class="s-value">'+dn+'</span></div>'}
+  if(del.value!=='Licno'){const dn=total>=FREE_DELIVERY_MIN?'Besplatna dostava':'Cenu dostave dogovaramo';h+='<div class="summary-row"><span class="s-label">Dostava</span><span class="s-value">'+dn+'</span></div>'}
   if(oc)h+='<div class="summary-row"><span class="s-label">Povod</span><span class="s-value">'+oc+'</span></div>';
   if(no.trim())h+='<div class="summary-row"><span class="s-label">Napomena</span><span class="s-value">'+no+'</span></div>';
   h+='<div class="price-box"><div class="p-label">Okvirna cena proizvoda</div><div class="p-amount">'+total.toLocaleString('sr-RS')+' RSD</div><div class="p-note">Konačnu cenu sa dostavom potvrđujemo u poruci</div></div>';
@@ -551,6 +554,8 @@ async function submitForm(){
 }
 
 // Initialize
+// Iznos u opisu dostave se ispisuje iz FREE_DELIVERY_MIN, da tekst i uslov ne mogu da se raziđu
+document.getElementById('freeDeliveryMin').textContent=FREE_DELIVERY_MIN.toLocaleString('sr-RS');
 loadData();
 </script>
 </body>
