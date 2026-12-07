@@ -5,6 +5,9 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 // Minimalni rok porudžbine u danima — isti broj stoji i u public/index.html
 const MIN_LEAD_DAYS = 5;
 
+// Besplatna dostava za porudžbine od ovog iznosa (RSD) — isti broj stoji i u public/index.html
+const FREE_DELIVERY_MIN = 15000;
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
 
 // Najraniji dozvoljeni datum isporuke (YYYY-MM-DD), računato po srpskom vremenu
@@ -247,7 +250,7 @@ export default async function handler(req, res) {
     // Delivery cost note
     const deliveryCostNote = delivery === 'Lično preuzimanje'
       ? ''
-      : orderTotal >= 10000
+      : orderTotal >= FREE_DELIVERY_MIN
         ? '<p style="color:#27AE60;font-weight:500;">✓ Besplatna dostava</p>'
         : '<p style="color:#C9A96E;">Cenu dostave dogovoriti po lokaciji</p>';
 
